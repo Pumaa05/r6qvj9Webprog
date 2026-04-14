@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Játék Nyilvántartó</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-image: linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920');
+            background-size: cover; background-attachment: fixed;
+            color: #fff; display: flex; justify-content: center; padding: 40px; margin: 0;
+        }
+        .card { background: #16213e; padding: 30px; border-radius: 15px; width: 500px; border: 1px solid #0f3460; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { color: #e94560; text-align: center; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none; background: #0f3460; color: white; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #e94560; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        li { background: #0f3460; padding: 15px; margin-top: 10px; border-radius: 5px; display: flex; justify-content: space-between; border-left: 4px solid #e94560; }
+        .mufaj { font-size: 0.8em; background: #e94560; padding: 2px 8px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Játék Nyilvántartó</h2>
+        <input type="text" id="jNev" placeholder="Játék címe">
+        <select id="jMufaj">
+            <option value="RPG">RPG</option>
+            <option value="Survival">Survival</option>
+            <option value="FPS">FPS</option>
+            <option value="Horror">Horror</option>
+        </select>
+        <input type="number" id="jAr" placeholder="Ár (HUF)">
+        <button onclick="ment()">HOZZÁADÁS</button>
+
+        <ul id="jLista"></ul>
+        <button onclick="window.location.href='login.html'" style="background:#444; margin-top:15px;">KIJELENTKEZÉS</button>
+    </div>
+
+    <script>
+        async function frissit() {
+    const r = await fetch('/api/jatekok');
+    const adatok = await r.json();
+    const lista = document.getElementById('jLista');
+    
+    lista.innerHTML = adatok.map(j => `
+        <li>
+            <span><strong>${j.nev}</strong> <span class="mufaj">${j.mufaj}</span></span>
+            <span>
+                ${j.ar} Ft 
+                <button onclick="torol('${j.nev}')" style="width:auto; display:inline; margin-left:10px;
+                 padding:5px 10px; background:#444;">X</button>
+            </span>
+        </li>
+    `).join('');
+}
+
+async function torol(nev) {
+    if(confirm("Biztosan törlöd a játékot?")) {
+        await fetch('/api/jatekok/' + encodeURIComponent(nev), { method: 'DELETE' });
+        frissit(); 
+    }
+}
+
+        async function ment() {
+            const nev = document.getElementById('jNev').value;
+            const mufaj = document.getElementById('jMufaj').value;
+            const ar = document.getElementById('jAr').value;
+            const res = await fetch('/api/jatekok', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ nev, mufaj, ar })
+            });
+            if(res.ok) { frissit(); document.getElementById('jNev').value=""; document.getElementById('jAr').value=""; }
+            else { alert("Hiba: Rossz adat vagy már létezik!"); }
+        }
+        frissit(); 
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Gamer Login</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-image: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1920');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;
+        }
+        
+        
+        .info-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); 
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: transparent; 
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        
+        .info-box:hover {
+            color: white; 
+            background: rgba(22, 33, 62, 0.9);
+        }
+
+        .card { background: #16213e; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 350px; text-align: center; border: 1px solid #e94560; }
+        h2 { color: #e94560; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none; background: #0f3460; color: white; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #e94560; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .error { color: #ff4d6d; font-size: 14px; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="info-box">
+        <strong>Belépési adatok (Húzd ide az egeret):</strong><br>
+        Név:Pumaaaa<br>
+        Jelszó:gamer_05
+    </div>
+
+    <div class="card">
+        <h2>Gamer Login</h2>
+        <input type="text" id="user" placeholder="Felhasználónév">
+        <input type="password" id="pass" placeholder="Jelszó">
+        <button onclick="belep()">BELÉPÉS</button>
+        <p id="errorMsg" class="error">Hibás felhasználónév vagy jelszó!</p>
+    </div>
+
+    <script>
+        function belep() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+            const err = document.getElementById('errorMsg');
+
+            
+            if(u === "Pumaaaa" && p === "gamer_05") {
+                window.location.href = "index.html";
+            } else {
+                err.style.display = "block"; 
+            }
+        }
+    </script>
+</body>
+</html>
